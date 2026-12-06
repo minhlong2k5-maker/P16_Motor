@@ -1,0 +1,1819 @@
+{
+ "_note": "build_spec P16 Rev 3 (SCH_PLAN.md K1-K9, 04/12/2026). Gom ma BOM; TBD-stock = chua chot ma shop VN.",
+ "board": {
+  "name": "P16_Motor",
+  "revision": "3.0",
+  "width_mm": 90.0,
+  "height_mm": 70.0,
+  "layers": 2,
+  "thickness_mm": 1.6,
+  "copper_oz": 1,
+  "_note": "<=70x90 mm, 4 lo M3, 2 fiducial (de bai 3.4)"
+ },
+ "power": {
+  "inputs": [
+   {
+    "name": "DC 12V KF301",
+    "net": "VIN_RAW",
+    "voltage_v": 12.0,
+    "max_current_ma": 2500,
+    "protection": "PTC 2.5A/16V + SS34 + SMAJ18A (nguon theo loadcell)"
+   }
+  ],
+  "rails": [
+   {
+    "net": "VM_12V",
+    "voltage_v": 11.6
+   },
+   {
+    "net": "5V",
+    "voltage_v": 5.0
+   },
+   {
+    "net": "5V_ENC",
+    "voltage_v": 5.0
+   },
+   {
+    "net": "3V3_RAW",
+    "voltage_v": 3.3
+   },
+   {
+    "net": "3V3",
+    "voltage_v": 3.3
+   },
+   {
+    "net": "VDDA",
+    "voltage_v": 3.3
+   },
+   {
+    "net": "GND",
+    "voltage_v": 0.0
+   }
+  ]
+ },
+ "mcu": {
+  "designator": "U301",
+  "part_number": "STM32F103C8T6",
+  "mpn": "STM32F103C8T6",
+  "manufacturer": "STMicroelectronics",
+  "footprint": "LQFP-48_7x7mm_P0.5mm",
+  "pin_count": 48,
+  "vdd_range_v": "2.0-3.6",
+  "programming_interface": "SWD J501 1x5",
+  "datasheet_url": "datasheets/STM32F103x8B_DS5319_Rev18.pdf"
+ },
+ "components": [
+  {
+   "designator": "U301",
+   "value": "STM32F103C8T6",
+   "part_number": "TGIC 41664",
+   "mpn": "STM32F103C8T6",
+   "manufacturer": "STMicroelectronics",
+   "footprint": "LQFP-48_7x7mm_P0.5mm",
+   "pin_count": 48,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "datasheets/STM32F103x8B_DS5319_Rev18.pdf",
+   "_note": "Pin theo DS5319 Rev18 Table 5 (tr.28-33). 05/12 remap: PB13/PB14 = TIM1_CH1N/CH2N (PWM, CCxNE+MOE), PA9/PA10 = USART1 TX/RX (net giu ten COMM_UART2_*), PB6/PB7 = TIM4 enc (FT 5V), TIM1_CH4 kich ADC noi"
+  },
+  {
+   "designator": "C301",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Decoupling VDD_1 sat chan"
+  },
+  {
+   "designator": "C302",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Decoupling VDD_2 sat chan"
+  },
+  {
+   "designator": "C303",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Decoupling VDD_3 sat chan"
+  },
+  {
+   "designator": "C304",
+   "value": "10uF 50V X7R 1206",
+   "part_number": "TGIC CCTC 3822",
+   "mpn": "CL31B106KBHNNNE",
+   "manufacturer": "",
+   "footprint": "C_1206",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Bulk MCU (de bai 4,7-10uF), gom ma 10uF 50V",
+   "dnp": true
+  },
+  {
+   "designator": "FB301",
+   "value": "600R@100MHz ferrite",
+   "part_number": "TGIC Fenghua CBG201209U601T 538",
+   "mpn": "CBG201209U601T",
+   "manufacturer": "",
+   "footprint": "L_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "VDDA = ferrite + 1uF + 10nF (de bai 3.1)"
+  },
+  {
+   "designator": "C305",
+   "value": "10uF 25V X5R 0805",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "C306",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "C307",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "NRST RC"
+  },
+  {
+   "designator": "R304",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "NRST keo len 10k (them 05/12, chong reset vat; ma 10k da co)"
+  },
+  {
+   "designator": "SW301",
+   "value": "RESET nut 3x6x2.5 SMD 2 chan",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "SW_SMD_3x6_2pin",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "User 05/12: doi sang nut SMD 3x6x2.5 2 chan giong IMU_Breath (D-79); footprint copy tu IMU_Breath.PcbLib, pad 1/2 cach 7 mm"
+  },
+  {
+   "designator": "R301",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "BOOT0 keo xuong"
+  },
+  {
+   "designator": "J301",
+   "value": "BOOT0 jumper",
+   "part_number": "TGIC hang rao duc 1x40 798 (be)",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R302",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "PB2/BOOT1 keo xuong"
+  },
+  {
+   "designator": "C308",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "VBAT (U301.1) noi thang 3V3, khong RTC; dat sat chan 1"
+  },
+  {
+   "designator": "Y301",
+   "value": "8MHz HC-49S THT",
+   "part_number": "TGIC HC-49S (chua kiem gia)",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "Crystal_HC49-S_Vertical",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "User 04/12 bo cam THT -> HC-49S 2 chan (pho bien, CL thuong 20pF). C=2(CL-Cstray)=2(20-5)=30 -> 27pF gom ma; kiem CL theo ma mua"
+  },
+  {
+   "designator": "C309",
+   "value": "27pF 50V C0G 0805",
+   "part_number": "TGIC Samsung 228",
+   "mpn": "CL21C270JBANNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "C310",
+   "value": "27pF 50V C0G 0805",
+   "part_number": "TGIC Samsung 228",
+   "mpn": "CL21C270JBANNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "D301",
+   "value": "LED red 0805",
+   "part_number": "TGIC HTGLED 262",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "LED_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "1 K, 2 A (thong nhat pin1=K nhu diode, S6); 3V3-D301-R303-PC13, sink <=3mA (DS5319 tr.33)"
+  },
+  {
+   "designator": "R303",
+   "value": "1k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "SW302",
+   "value": "RESET nut 3x6x2.5 SMD 2 chan",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "SW_SMD_3x6_2pin",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Nut MODE; gom ma SW301"
+  },
+  {
+   "designator": "C311",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Chong doi phim (pull-up noi ~40k, tau ~4ms); dat sat nut"
+  },
+  {
+   "designator": "SW303",
+   "value": "RESET nut 3x6x2.5 SMD 2 chan",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "SW_SMD_3x6_2pin",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Nut UP; gom ma SW301"
+  },
+  {
+   "designator": "C312",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Chong doi phim (pull-up noi ~40k, tau ~4ms); dat sat nut"
+  },
+  {
+   "designator": "SW304",
+   "value": "RESET nut 3x6x2.5 SMD 2 chan",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "SW_SMD_3x6_2pin",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Nut DOWN; gom ma SW301"
+  },
+  {
+   "designator": "C313",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Chong doi phim (pull-up noi ~40k, tau ~4ms); dat sat nut"
+  },
+  {
+   "designator": "SW305",
+   "value": "RESET nut 3x6x2.5 SMD 2 chan",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "SW_SMD_3x6_2pin",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Nut RUN/STOP; gom ma SW301"
+  },
+  {
+   "designator": "C314",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Chong doi phim (pull-up noi ~40k, tau ~4ms); dat sat nut"
+  },
+  {
+   "designator": "J302",
+   "value": "XH2.54-4P dau duc thang",
+   "part_number": "TBD-stock",
+   "mpn": "TGIC 513 dau duc thang",
+   "manufacturer": "",
+   "footprint": "XH2.54M-4",
+   "pin_count": 4,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "Module OLED 4 chan I2C noi day, thu tu 1 VCC 2 GND 3 SCL 4 SDA nhu IMU D-74 - kiem module khi mua; gom ma J402; addr 0x3C khac INA219"
+  },
+  {
+   "designator": "TP302",
+   "value": "VDDA",
+   "part_number": "-",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "03_MCU",
+   "datasheet_url": "",
+   "_note": "S4: dat sau FB301, canh C305"
+  },
+  {
+   "designator": "J201",
+   "value": "DC jack 5.5x2.1 THT 5A",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "DC-005-5A-2.0",
+   "pin_count": 3,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "User 05/12: KF301 -> jack DC-005 (adapter 12V). 1=tam(+), 2=vo, 3=cong tac (EasyEDA C381116, XKB DC-005-5A-2.0); 2+3 ve GND. Dong chiu jack mua o VN phai >=3A (chua xac minh)"
+  },
+  {
+   "designator": "F201",
+   "value": "MF-MSMF250/16X-2 PTC 2.5A 16V",
+   "part_number": "TGIC Bourns 3420",
+   "mpn": "MF-MSMF250/16X-2",
+   "manufacturer": "",
+   "footprint": "FUSER_MF-MSMF250/16X-2",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell F100"
+  },
+  {
+   "designator": "D201",
+   "value": "SS54 SMA",
+   "part_number": "TBD-stock",
+   "mpn": "SS54",
+   "manufacturer": "",
+   "footprint": "DO214AC-SMA",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "1 K, 2 A; chong nguoc (loadcell D100). K13: doi SS54 SMB vi nam tren duong VM motor (ILIM ~2,9A), SS34 SMA qua nong"
+  },
+  {
+   "designator": "D202",
+   "value": "TVS SMAJ18A",
+   "part_number": "TGIC 570",
+   "mpn": "SMAJ18A-13-F",
+   "manufacturer": "",
+   "footprint": "DO214AC-SMA",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "1 K, 2 A. Loadcell D103-D105 VE NGUOC (A len rail) -> P16 da dao: K len rail"
+  },
+  {
+   "designator": "C201",
+   "value": "220uF 35V Al SMD 8x10.5",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "tu nhom 8 (f)",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "1 +, 2 -. loadcell C100 470uF 16V -> K13: 35V vi rail motor bi day len khi ham/dao chieu (TVS ghim ~29V)"
+  },
+  {
+   "designator": "C202",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell C101"
+  },
+  {
+   "designator": "U201",
+   "value": "XL1509-5.0E1",
+   "part_number": "TGIC 6270",
+   "mpn": "XL1509-5.0E1",
+   "manufacturer": "XLSEMI",
+   "footprint": "SOIC-8_YTS",
+   "pin_count": 8,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "projects/P16_Motor/datasheets/xl1509/XL1509.pdf",
+   "_note": "loadcell IC100. Pin DS tr.2 Table1: 1 VIN 2 OUTPUT(SW) 3 FB 4 ON/OFF(thap=chay) 5-8 GND. FB lay sau cuon cam"
+  },
+  {
+   "designator": "D204",
+   "value": "SS54 SMA",
+   "part_number": "TBD-stock",
+   "mpn": "SS54",
+   "manufacturer": "",
+   "footprint": "DO214AC-SMA",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "Diode bat (loadcell D102). 1 K, 2 A"
+  },
+  {
+   "designator": "L201",
+   "value": "68uH 3.2A CDRH127",
+   "part_number": "TGIC 4284 4104",
+   "mpn": "CDRH127 1280-680",
+   "manufacturer": "",
+   "footprint": "Cuon Cam 12x12x10",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell L100 68uH 2A, footprint 12x12"
+  },
+  {
+   "designator": "C204",
+   "value": "220uF 35V Al SMD 8x10.5",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "tu nhom 8 (f)",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "COUT (loadcell C103). 1 +, 2 -"
+  },
+  {
+   "designator": "C205",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell C102"
+  },
+  {
+   "designator": "D207",
+   "value": "SS54 SMA",
+   "part_number": "TBD-stock",
+   "mpn": "SS54",
+   "manufacturer": "",
+   "footprint": "DO214AC-SMA",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell D101: 5V -> LDO. 1 K, 2 A",
+   "dnp": true
+  },
+  {
+   "designator": "C206",
+   "value": "220uF 35V Al SMD 8x10.5",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "tu nhom 8 (f)",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "Cin LDO (loadcell C107 22uF/25V); 1 +, 2 -"
+  },
+  {
+   "designator": "C207",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell C108"
+  },
+  {
+   "designator": "D205",
+   "value": "TVS SMAJ5.0A",
+   "part_number": "TGIC 570",
+   "mpn": "SMAJ5.0A",
+   "manufacturer": "",
+   "footprint": "DO214AC-SMA",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell D104 (tren 5V_LDO_IN). 1 K, 2 A",
+   "dnp": true
+  },
+  {
+   "designator": "U202",
+   "value": "AMS1117-3.3",
+   "part_number": "TGIC XBLW 1710",
+   "mpn": "AMS1117-3.3",
+   "manufacturer": "XBLW/AMS",
+   "footprint": "SOT223",
+   "pin_count": 4,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell U100 (Khue AMS1117 SMD): 1 GND, 2+4(tab) OUT, 3 IN -> N2 xong"
+  },
+  {
+   "designator": "C208",
+   "value": "220uF 35V Al SMD 8x10.5",
+   "part_number": "TBD-stock",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "tu nhom 8 (f)",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "Cout LDO (loadcell C106); 1 +, 2 -"
+  },
+  {
+   "designator": "C209",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell C105"
+  },
+  {
+   "designator": "D206",
+   "value": "TVS SMAJ3.3A",
+   "part_number": "mua sau - ma nao dung footprint SMA",
+   "mpn": "SMAJ3.3A",
+   "manufacturer": "",
+   "footprint": "DO214AC-SMA",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "loadcell D105. TGIC khong ban SMAJ3.3A -> mua noi khac / DNP",
+   "dnp": true
+  },
+  {
+   "designator": "Q201",
+   "value": "AO3401A P-MOS",
+   "part_number": "TGIC 2772",
+   "mpn": "AO3401A",
+   "manufacturer": "AOS",
+   "footprint": "SOT-23",
+   "pin_count": 3,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "datasheets/AO3401A_AOS.pdf",
+   "_note": "1 G, 2 S, 3 D (AOS)"
+  },
+  {
+   "designator": "R206",
+   "value": "100k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "Gate keo len -> mac dinh TAT"
+  },
+  {
+   "designator": "Q202",
+   "value": "S8050 NPN SOT-23",
+   "part_number": "TGIC J3Y 342",
+   "mpn": "S8050 J3Y",
+   "manufacturer": "",
+   "footprint": "SOT-23",
+   "pin_count": 3,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "1 B, 2 E, 3 C (J3Y) - kiem lai khi nhan hang"
+  },
+  {
+   "designator": "R207",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R208",
+   "value": "100k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "Keo xuong: MCU reset -> encoder tat"
+  },
+  {
+   "designator": "D203",
+   "value": "LED red 0805",
+   "part_number": "TGIC HTGLED 262",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "LED_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "1 K, 2 A. LED nguon tren 5V"
+  },
+  {
+   "designator": "R209",
+   "value": "1k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "TP202",
+   "value": "5V",
+   "part_number": "-",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "TP203",
+   "value": "3V3_RAW",
+   "part_number": "-",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "TP206",
+   "value": "5V_ENC",
+   "part_number": "-",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "02_Power",
+   "datasheet_url": "",
+   "_note": "S4: dat sau Q201 (drain), truoc J402"
+  },
+  {
+   "designator": "J403",
+   "value": "XH2.54-4P dau duc thang",
+   "part_number": "TBD-stock",
+   "mpn": "TGIC hang rao duc 1x40 798 (be)",
+   "manufacturer": "",
+   "footprint": "XH2.54M-4",
+   "pin_count": 4,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "05/12 theo silk module DRV8871 that: IN2, IN1, VM, GND. Chan 3 = VM cua module -> DE TRONG (No ERC; module lay nguon qua J404 -> cong POWER), CAM noi GND (chap 12V)"
+  },
+  {
+   "designator": "J404",
+   "value": "KF301-2-V 5.08 2P",
+   "part_number": "TGIC 7864 1710",
+   "mpn": "KF301-2-V",
+   "manufacturer": "",
+   "footprint": "Con 2 KF301 5.08",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "Cap VM cho module DRV (day sang terminal nguon module)"
+  },
+  {
+   "designator": "J405",
+   "value": "KF301-2-V 5.08 2P",
+   "part_number": "TGIC 7864 1710",
+   "mpn": "KF301-2-V",
+   "manufacturer": "",
+   "footprint": "Con 2 KF301 5.08",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "Nhan OUT1/OUT2 tu terminal motor cua module"
+  },
+  {
+   "designator": "R402",
+   "value": "1k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "Noi tiep IN1 (PB13 TIM1_CH1N) -> module"
+  },
+  {
+   "designator": "R403",
+   "value": "1k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R404",
+   "value": "25mR 1% 1W 2512",
+   "part_number": "Shopee (user xac nhan co)",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_2512",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "Shunt noi tiep motor; Kelvin o layout. User: Shopee co hang"
+  },
+  {
+   "designator": "U402",
+   "value": "INA240A1DR",
+   "part_number": "Shopee ZYKDZ ~33020 (165101/5c)",
+   "mpn": "INA240A1DR",
+   "manufacturer": "Texas Instruments",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "pin_count": 8,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "projects/P16_Motor/datasheets/ina240_TI.pdf",
+   "_note": "SOIC: 1 IN- 2 GND 3 REF2 4 NC 5 OUT 6 VS 7 REF1 8 IN+ (DS tr.3). REF1=GND, REF2=VS -> giua thang (tr.14). 20V/V x 25mR = 0,5V/A, +-3,3A. Shopee ZYKDZ: anh listing SOIC-8 marking I240A1 (user 04/12)"
+  },
+  {
+   "designator": "C403",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "VS 0.1uF (DS tr.23)"
+  },
+  {
+   "designator": "R405",
+   "value": "1k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "C404",
+   "value": "1nF 50V C0G 0805",
+   "part_number": "TGIC Samsung 342",
+   "mpn": "CL21C102JBANNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "RC loc truoc ADC; INA240 tai dung toi da 1nF (DS tr.5) -> 1nF C0G gom ma C407 (S3)"
+  },
+  {
+   "designator": "R406",
+   "value": "100k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "Chot tam 04/12: 100k/22k (gom ma, thay 330k/68k) -> thang 18,3V; 12V -> 2,16V"
+  },
+  {
+   "designator": "R407",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "C405",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R408",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "Phan ap NTC"
+  },
+  {
+   "designator": "J406",
+   "value": "NTC probe 1x2 (dau do NTC 10k B3950 co day, mua rieng)",
+   "part_number": "TGIC hang rao duc 1x40 798 (be)",
+   "mpn": "TGIC hang rao duc 1x40 798 (be)",
+   "manufacturer": "",
+   "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "05/12 thay RT401 dan: de yeu cau do nhiet driver/MOSFET -> cam dau do NTC co day, dan len IC module DRV"
+  },
+  {
+   "designator": "C406",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "J401",
+   "value": "KF301-2-V 5.08 2P",
+   "part_number": "TGIC 7864 1710",
+   "mpn": "KF301-2-V",
+   "manufacturer": "",
+   "footprint": "Con 2 KF301 5.08",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "MOTOR - gom ma KF301"
+  },
+  {
+   "designator": "J402",
+   "value": "XH2.54-4P dau duc thang",
+   "part_number": "TBD-stock",
+   "mpn": "TGIC 513 dau duc thang",
+   "manufacturer": "",
+   "footprint": "XH2.54M-4",
+   "pin_count": 4,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "Thu tu chan theo JGB37-520 -> doi chieu cap motor that truoc PCB"
+  },
+  {
+   "designator": "R409",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R410",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R411",
+   "value": "1k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R412",
+   "value": "1k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "C407",
+   "value": "1nF 50V C0G 0805",
+   "part_number": "TGIC Samsung 342",
+   "mpn": "CL21C102JBANNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": "",
+   "_note": "RC 1k/1nF fc~160kHz >> tan so encoder"
+  },
+  {
+   "designator": "C408",
+   "value": "1nF 50V C0G 0805",
+   "part_number": "TGIC Samsung 342",
+   "mpn": "CL21C102JBANNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "C409",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "TP401",
+   "value": "AFE_IMON",
+   "part_number": "-",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "04_Driver_AFE",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "H1",
+   "value": "Lo M3 NPTH",
+   "part_number": "TBD-stock",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "MountingHole_3.2mm_M3",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "01_Board",
+   "datasheet_url": "",
+   "_note": "4 goc, cach mep 3,5mm; NPTH khong noi mass"
+  },
+  {
+   "designator": "H2",
+   "value": "Lo M3 NPTH",
+   "part_number": "TBD-stock",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "MountingHole_3.2mm_M3",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "01_Board",
+   "datasheet_url": "",
+   "_note": "4 goc, cach mep 3,5mm; NPTH khong noi mass"
+  },
+  {
+   "designator": "H3",
+   "value": "Lo M3 NPTH",
+   "part_number": "TBD-stock",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "MountingHole_3.2mm_M3",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "01_Board",
+   "datasheet_url": "",
+   "_note": "4 goc, cach mep 3,5mm; NPTH khong noi mass"
+  },
+  {
+   "designator": "H4",
+   "value": "Lo M3 NPTH",
+   "part_number": "TBD-stock",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "MountingHole_3.2mm_M3",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "01_Board",
+   "datasheet_url": "",
+   "_note": "4 goc, cach mep 3,5mm; NPTH khong noi mass"
+  },
+  {
+   "designator": "J501",
+   "value": "SWD 1x5",
+   "part_number": "TGIC hang rao duc 1x40 798 (be)",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "PinHeader_1x05_P2.54mm_Vertical",
+   "pin_count": 5,
+   "side": "Top",
+   "sheet": "05_Comms",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "J502",
+   "value": "UART2 1x3",
+   "part_number": "TGIC hang rao duc 1x40 798 (be)",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "PinHeader_1x03_P2.54mm_Vertical",
+   "pin_count": 3,
+   "side": "Top",
+   "sheet": "05_Comms",
+   "datasheet_url": "",
+   "_note": "TX/RX theo phia MCU, silk 'TX(MCU)'; khong dua 3V3"
+  },
+  {
+   "designator": "J601",
+   "value": "J_IMEAS 1x2 + nap jumper",
+   "part_number": "TGIC hang rao duc 1x40 798 (be)",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "PinHeader_1x02_P2.54mm_Vertical",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "06_Current_Meas",
+   "datasheet_url": "",
+   "_note": "PM-01: BOM kem nap jumper 2,54"
+  },
+  {
+   "designator": "R601",
+   "value": "0R1 1% 0.5W 1206",
+   "part_number": "TGIC 0.1R 1206 1% 171",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_1206",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "06_Current_Meas",
+   "datasheet_url": "",
+   "_note": "Shunt INA219, 40mV PGA -> 400mA"
+  },
+  {
+   "designator": "U601",
+   "value": "INA219AIDR",
+   "part_number": "TGIC 29640",
+   "mpn": "INA219AIDR",
+   "manufacturer": "Texas Instruments",
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "pin_count": 8,
+   "side": "Top",
+   "sheet": "06_Current_Meas",
+   "datasheet_url": "datasheets/INA219_TI.pdf",
+   "_note": "SOIC: 1 A1 2 A0 3 SDA 4 SCL 5 VS 6 GND 7 IN- 8 IN+ (DS tr.3); A0=A1=GND -> 0x40"
+  },
+  {
+   "designator": "C601",
+   "value": "100nF 50V X7R 0805",
+   "part_number": "TGIC Samsung 217",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "",
+   "footprint": "C_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "06_Current_Meas",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R602",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "06_Current_Meas",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "R603",
+   "value": "10k 1% 0805",
+   "part_number": "TGIC R0805 1% 95",
+   "mpn": "TBD-stock",
+   "manufacturer": "",
+   "footprint": "R_0805",
+   "pin_count": 2,
+   "side": "Top",
+   "sheet": "06_Current_Meas",
+   "datasheet_url": ""
+  },
+  {
+   "designator": "TP601",
+   "value": "3V3",
+   "part_number": "-",
+   "mpn": "-",
+   "manufacturer": "",
+   "footprint": "TestPoint_Pad_D1.5mm",
+   "pin_count": 1,
+   "side": "Top",
+   "sheet": "06_Current_Meas",
+   "datasheet_url": ""
+  }
+ ],
+ "pin_to_net": [
+  {
+   "net": "3V3",
+   "pins": [
+    "U301.1",
+    "U301.24",
+    "U301.36",
+    "U301.48",
+    "C301.1",
+    "C302.1",
+    "C303.1",
+    "C304.1",
+    "FB301.1",
+    "R304.1",
+    "J301.2",
+    "C308.1",
+    "D301.2",
+    "J302.1",
+    "U402.3",
+    "U402.6",
+    "C403.1",
+    "R408.1",
+    "J501.1",
+    "R601.2",
+    "U601.7",
+    "R602.1",
+    "R603.1",
+    "TP601.1"
+   ]
+  },
+  {
+   "net": "3V3_PRE",
+   "pins": [
+    "J601.2",
+    "R601.1",
+    "U601.8"
+   ]
+  },
+  {
+   "net": "3V3_RAW",
+   "pins": [
+    "U202.2",
+    "U202.4",
+    "C208.1",
+    "C209.1",
+    "D206.1",
+    "TP203.1",
+    "J601.1",
+    "U601.5",
+    "C601.1"
+   ]
+  },
+  {
+   "net": "5V",
+   "pins": [
+    "U201.3",
+    "L201.2",
+    "C204.1",
+    "C205.1",
+    "D207.2",
+    "Q201.2",
+    "R206.1",
+    "D203.2",
+    "TP202.1"
+   ]
+  },
+  {
+   "net": "5V_ENC",
+   "pins": [
+    "Q201.3",
+    "TP206.1",
+    "J402.1",
+    "R409.1",
+    "R410.1",
+    "C409.1"
+   ]
+  },
+  {
+   "net": "5V_LDO_IN",
+   "pins": [
+    "D207.1",
+    "C206.1",
+    "C207.1",
+    "D205.1",
+    "U202.3"
+   ]
+  },
+  {
+   "net": "AFE_IMON",
+   "pins": [
+    "U301.17",
+    "R405.2",
+    "C404.1",
+    "TP401.1"
+   ]
+  },
+  {
+   "net": "AFE_IMON_RAW",
+   "pins": [
+    "U402.5",
+    "R405.1"
+   ]
+  },
+  {
+   "net": "AFE_NTC",
+   "pins": [
+    "U301.18",
+    "R408.2",
+    "J406.1",
+    "C406.1"
+   ]
+  },
+  {
+   "net": "AFE_VM",
+   "pins": [
+    "U301.19",
+    "R406.2",
+    "R407.1",
+    "C405.1"
+   ]
+  },
+  {
+   "net": "BUCK_SW",
+   "pins": [
+    "U201.2",
+    "D204.1",
+    "L201.1"
+   ]
+  },
+  {
+   "net": "CM_I2C2_SCL",
+   "pins": [
+    "U301.21",
+    "J302.3",
+    "U601.4",
+    "R602.2"
+   ]
+  },
+  {
+   "net": "CM_I2C2_SDA",
+   "pins": [
+    "U301.22",
+    "J302.4",
+    "U601.3",
+    "R603.2"
+   ]
+  },
+  {
+   "net": "COMM_UART2_RX",
+   "pins": [
+    "U301.31",
+    "J502.3"
+   ]
+  },
+  {
+   "net": "COMM_UART2_TX",
+   "pins": [
+    "U301.30",
+    "J502.2"
+   ]
+  },
+  {
+   "net": "DRV_IN1",
+   "pins": [
+    "J403.2",
+    "R402.2"
+   ]
+  },
+  {
+   "net": "DRV_IN1_R",
+   "pins": [
+    "U301.26",
+    "R402.1"
+   ]
+  },
+  {
+   "net": "DRV_IN2",
+   "pins": [
+    "J403.1",
+    "R403.2"
+   ]
+  },
+  {
+   "net": "DRV_IN2_R",
+   "pins": [
+    "U301.27",
+    "R403.1"
+   ]
+  },
+  {
+   "net": "DRV_OUT1",
+   "pins": [
+    "J405.1",
+    "R404.1",
+    "U402.8"
+   ]
+  },
+  {
+   "net": "DRV_OUT2",
+   "pins": [
+    "J405.2",
+    "J401.2"
+   ]
+  },
+  {
+   "net": "ENC_A",
+   "pins": [
+    "U301.42",
+    "R411.2",
+    "C407.1"
+   ]
+  },
+  {
+   "net": "ENC_A_IN",
+   "pins": [
+    "J402.2",
+    "R409.2",
+    "R411.1"
+   ]
+  },
+  {
+   "net": "ENC_B",
+   "pins": [
+    "U301.43",
+    "R412.2",
+    "C408.1"
+   ]
+  },
+  {
+   "net": "ENC_B_IN",
+   "pins": [
+    "J402.3",
+    "R410.2",
+    "R412.1"
+   ]
+  },
+  {
+   "net": "GND",
+   "pins": [
+    "U301.8",
+    "U301.23",
+    "U301.35",
+    "U301.47",
+    "C301.2",
+    "C302.2",
+    "C303.2",
+    "C304.2",
+    "C305.2",
+    "C306.2",
+    "C307.2",
+    "SW301.2",
+    "R301.2",
+    "R302.2",
+    "C308.2",
+    "C309.2",
+    "C310.2",
+    "SW302.2",
+    "C311.2",
+    "SW303.2",
+    "C312.2",
+    "SW304.2",
+    "C313.2",
+    "SW305.2",
+    "C314.2",
+    "J302.2",
+    "J201.2",
+    "J201.3",
+    "D202.2",
+    "C201.2",
+    "C202.2",
+    "U201.4",
+    "U201.5",
+    "U201.6",
+    "U201.7",
+    "U201.8",
+    "D204.2",
+    "C204.2",
+    "C205.2",
+    "C206.2",
+    "C207.2",
+    "D205.2",
+    "U202.1",
+    "C208.2",
+    "C209.2",
+    "D206.2",
+    "Q202.2",
+    "R208.2",
+    "R209.2",
+    "J403.4",
+    "J404.2",
+    "U402.2",
+    "U402.7",
+    "C403.2",
+    "C404.2",
+    "R407.2",
+    "C405.2",
+    "J406.2",
+    "C406.2",
+    "J402.4",
+    "C407.2",
+    "C408.2",
+    "C409.2",
+    "J501.3",
+    "J502.1",
+    "U601.1",
+    "U601.2",
+    "U601.6",
+    "C601.2"
+   ]
+  },
+  {
+   "net": "MCU_BOOT0",
+   "pins": [
+    "U301.44",
+    "R301.1",
+    "J301.1"
+   ]
+  },
+  {
+   "net": "MCU_BOOT1",
+   "pins": [
+    "U301.20",
+    "R302.1"
+   ]
+  },
+  {
+   "net": "MCU_BTN_DOWN",
+   "pins": [
+    "U301.14",
+    "SW304.1",
+    "C313.1"
+   ]
+  },
+  {
+   "net": "MCU_BTN_MODE",
+   "pins": [
+    "U301.16",
+    "SW302.1",
+    "C311.1"
+   ]
+  },
+  {
+   "net": "MCU_BTN_RUN",
+   "pins": [
+    "U301.46",
+    "SW305.1",
+    "C314.1"
+   ]
+  },
+  {
+   "net": "MCU_BTN_UP",
+   "pins": [
+    "U301.15",
+    "SW303.1",
+    "C312.1"
+   ]
+  },
+  {
+   "net": "MCU_HSE_IN",
+   "pins": [
+    "U301.5",
+    "Y301.1",
+    "C309.1"
+   ]
+  },
+  {
+   "net": "MCU_HSE_OUT",
+   "pins": [
+    "U301.6",
+    "Y301.2",
+    "C310.1"
+   ]
+  },
+  {
+   "net": "MCU_LED",
+   "pins": [
+    "U301.2",
+    "R303.2"
+   ]
+  },
+  {
+   "net": "MCU_LED_K",
+   "pins": [
+    "D301.1",
+    "R303.1"
+   ]
+  },
+  {
+   "net": "MCU_NRST",
+   "pins": [
+    "U301.7",
+    "C307.1",
+    "R304.2",
+    "SW301.1",
+    "J501.5"
+   ]
+  },
+  {
+   "net": "MCU_SWCLK",
+   "pins": [
+    "U301.37",
+    "J501.2"
+   ]
+  },
+  {
+   "net": "MCU_SWDIO",
+   "pins": [
+    "U301.34",
+    "J501.4"
+   ]
+  },
+  {
+   "net": "MOT_A",
+   "pins": [
+    "R404.2",
+    "U402.1",
+    "J401.1"
+   ]
+  },
+  {
+   "net": "PWR_ENC_B",
+   "pins": [
+    "Q202.1",
+    "R207.2",
+    "R208.1"
+   ]
+  },
+  {
+   "net": "PWR_ENC_EN",
+   "pins": [
+    "U301.41",
+    "R207.1"
+   ]
+  },
+  {
+   "net": "PWR_ENC_G",
+   "pins": [
+    "Q201.1",
+    "R206.2",
+    "Q202.3"
+   ]
+  },
+  {
+   "net": "PWR_LED_K",
+   "pins": [
+    "D203.1",
+    "R209.1"
+   ]
+  },
+  {
+   "net": "VDDA",
+   "pins": [
+    "U301.9",
+    "FB301.2",
+    "C305.1",
+    "C306.1",
+    "TP302.1"
+   ]
+  },
+  {
+   "net": "VIN_F",
+   "pins": [
+    "F201.2",
+    "D201.2"
+   ]
+  },
+  {
+   "net": "VIN_RAW",
+   "pins": [
+    "J201.1",
+    "F201.1"
+   ]
+  },
+  {
+   "net": "VM_12V",
+   "pins": [
+    "D201.1",
+    "D202.1",
+    "C201.1",
+    "C202.1",
+    "U201.1",
+    "J404.1",
+    "R406.1"
+   ]
+  }
+ ],
+ "bom_extra": [
+  {
+   "item": "Nap jumper 2.54mm",
+   "qty": 2,
+   "for": "J601 (bat buoc), J301"
+  }
+ ],
+ "drc_rules": {
+  "min_track_width_mm": 0.2,
+  "min_clearance_mm": 0.2,
+  "min_via_diameter_mm": 0.6,
+  "min_via_hole_mm": 0.3,
+  "power_track_width_mm": 1.0,
+  "_note": "Theo DESIGN_RULES IMU muc 4; luat rieng net cong suat VM_12V/GND/DRV_OUT*/MOT_A/BUCK_SW"
+ }
+}

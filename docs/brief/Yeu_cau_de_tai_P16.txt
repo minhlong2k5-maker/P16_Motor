@@ -1,0 +1,178 @@
+ĐẠI HỌC BÁCH KHOA HÀ NỘI — TRƯỜNG ĐIỆN – ĐIỆN TỬ
+YÊU CẦU ĐỀ TÀI P16
+Bộ điều khiển động cơ DC hai vòng dòng–tốc độ với đo dòng shunt và tự chỉnh PID
+Thực hành – nghiên cứu trên vi điều khiển STM32F103C8T6 (LQFP48)
+1. Mục tiêu và phạm vi
+Mục tiêu đề tài: xây dựng driver động cơ có đo dòng đồng bộ với PWM, điều khiển hai vòng (vòng dòng bên trong, vòng tốc độ bên ngoài) và tự chỉnh tham số, sau đó đánh giá hiệu suất và độ chính xác của phép đo.
+Nhóm đi trọn một chu trình: sơ đồ nguyên lý và layout trên Altium Designer → đặt gia công PCB → tự hàn dán SMD → viết firmware → đo đạc định lượng bằng thiết bị chuẩn → viết bản thảo bài báo. Vi điều khiển STM32F103C8T6 (LQFP48) được hàn trực tiếp lên bo tự thiết kế; không dùng board Blue Pill/Nucleo trong sản phẩm cuối.
+Phạm vi và giả định chung:
+Mỗi nhóm thiết kế một PCB 2 lớp, đặt 5 bo + stencil, lắp hoàn chỉnh tối thiểu 2 bo.
+Giới hạn MCU: Cortex-M3 72 MHz, không có FPU, không có DAC, Flash 64 KB, SRAM 20 KB, ADC 12-bit tối đa 1 MS/s (2 bộ ADC, có chế độ kép đồng thời).
+Ngân sách vật tư ước tính 1,5–3 triệu đồng/nhóm (chưa gồm thiết bị chuẩn), cần xác nhận lại theo báo giá thực tế.
+Mọi đề tài đều bắt buộc có đủ 5 thành phần: (1) khối cảm biến/AFE, (2) hệ nguồn có đo dòng tích hợp, (3) giao tiếp dữ liệu, (4) đóng góp thuật toán có ablation, (5) thiết bị chuẩn để kiểm định bằng MAE và Bland–Altman.
+2. Yêu cầu riêng của đề tài P16
+Ghi chú: các chỉ tiêu định lượng là mục tiêu thiết kế ban đầu; GVHD có thể điều chỉnh ở G1 sau khi nhóm xác nhận thiết bị chuẩn thực có.
+3. Yêu cầu phần cứng chung (áp dụng cho P16)
+3.1. Lõi vi điều khiển STM32F103C8T6
+3.2. Nguồn và điểm đo dòng
+Có jumper cắt rail J_IMEAS trên đường 3V3 chính (hoặc đường pin) để chèn thiết bị đo dòng ngoài (PPK2, DMM...).
+Có mạch đo dòng tích hợp (INA219/INA226 hoặc shunt + khuếch đại) trên rail chính; kiểm định mạch này so với PPK2 bằng MAE và Bland–Altman trên ≥ 30 điểm làm việc (thang log nếu dải rộng).
+Testpoint cho mọi rail nguồn, GND và các tín hiệu quan trọng (clock, tín hiệu analog trước ADC, chân điều khiển tải).
+Ngoại vi tiêu thụ đáng kể phải có load switch do MCU điều khiển để đo được công suất theo từng chế độ.
+Dòng ngủ toàn bo ≤ 1,5 × (dòng Stop/Standby của MCU theo datasheet + tổng dòng tĩnh các linh kiện còn cấp nguồn); lập bảng ngân sách dòng tĩnh này ở G1.
+3.3. Quy tắc chọn linh kiện dán
+3.4. Yêu cầu thiết kế trên Altium Designer
+Project Altium đầy đủ (.PrjPcb) quản lý bằng git; sơ đồ nguyên lý nhiều trang theo khối chức năng (MCU, Nguồn, Cảm biến/AFE, Giao tiếp, Đo dòng).
+Thư viện riêng (SchLib/PcbLib hoặc IntLib), footprint kiểm tra theo datasheet (IPC-7351) và mô hình 3D cho mọi linh kiện.
+Luật thiết kế theo năng lực nhà sản xuất (tham khảo: vết/khoảng cách ≥ 0,15 mm, via 0,3/0,6 mm); đặt luật riêng cho net công suất.
+PCB 2 lớp FR-4 1,6 mm, đổ đồng GND hai mặt có via stitching; kích thước khuyến nghị ≤ 70 × 90 mm; 4 lỗ bắt vít M3.
+Silkscreen: designator đọc được, cực tính, chân 1, tên đề tài, mã nhóm, phiên bản; tối thiểu 2 fiducial.
+Hồ sơ bàn giao: PDF nguyên lý, báo cáo ERC/DRC (0 lỗi hoặc giải trình từng ngoại lệ), Gerber RS-274X, NC Drill, Pick & Place, BOM (mã nhà sản xuất + mã nhà phân phối), file STEP 3D, bản vẽ lắp ráp.
+Tổ chức một buổi design review chéo giữa 2 nhóm trước G2 bằng checklist ở Phụ lục A.
+3.5. Đặt mạch, hàn dán và bring-up
+Đặt 5 bo kèm stencil thép; ghi lại nhà sản xuất, thông số, thời gian và chi phí để đưa vào báo cáo.
+Quy trình lắp: in kem hàn qua stencil → đặt linh kiện bằng nhíp/bút hút chân không → gia nhiệt bằng hot plate hoặc máy khò theo profile kem hàn → sửa lỗi bằng mỏ hàn + flux.
+Kiểm tra bằng kính hiển vi/kính lúp: cầu thiếc chân LQFP (bước 0,5 mm), mối hàn thiếu, tombstone, lệch vị trí.
+Lập nhật ký lỗi lắp ráp (loại lỗi, vị trí, nguyên nhân, cách sửa) để dùng cho phần thảo luận khả năng chế tạo.
+Bring-up theo Phụ lục B: đo trở kháng rail–GND trước khi cấp nguồn, cấp nguồn có giới hạn dòng, đo từng rail, kết nối SWD, kiểm tra HSE qua MCO, lần lượt kích hoạt ngoại vi.
+4. Giao thức đo đạc và đánh giá chung
+4.1. Nguyên tắc thiết kế thí nghiệm
+Mỗi đại lượng có thiết bị chuẩn chính xác hơn thiết bị kiểm định (khuyến nghị ≥ 3–4 lần); ghi rõ model, thông số, tình trạng hiệu chuẩn.
+Dữ liệu hiệu chuẩn không được dùng để báo cáo sai số; tách tập hiệu chuẩn/kiểm tra.
+Bao phủ toàn dải đo công bố (ít nhất 5 mức phân bố đều hoặc theo thang log), lặp lại ≥ 3 lần mỗi mức.
+Đo vật lý: tối thiểu 100 cặp giá trị.
+Dữ liệu thô lưu CSV có dấu thời gian, mã thiết bị, điều kiện môi trường; script phân tích Python lưu cùng git để tái lập.
+4.2. Các chỉ số sai số bắt buộc
+Ký hiệu: yᵢ là giá trị thiết bị cần kiểm định, rᵢ là giá trị chuẩn, eᵢ = yᵢ − rᵢ, n là số cặp đo.
+4.3. Phân tích Bland–Altman
+Với mỗi cặp đo: dᵢ = yᵢ − rᵢ, mᵢ = (yᵢ + rᵢ)/2. Vẽ dᵢ theo mᵢ với độ lệch trung bình và hai giới hạn đồng thuận 95 %:
+d̄ = (1/n)·Σ dᵢ ;  s_d = √[Σ(dᵢ − d̄)²/(n − 1)] ;  LoA = d̄ ± 1,96·s_d
+Ngưỡng chấp nhận phải khai báo trước (a priori), không chọn sau khi thấy kết quả.
+Kiểm tra sai lệch tỷ lệ (hồi quy dᵢ theo mᵢ); nếu phương sai tăng theo độ lớn thì phân tích trên thang log hoặc dùng hiệu phần trăm.
+Hình Bland–Altman bắt buộc ghi n, d̄, LoA và KTC; kèm biểu đồ phân tán y theo r với đường đồng nhất y = r.
+4.4. Đo công suất, dòng và năng lượng
+Thiết bị: PPK2 (khuyến nghị) hoặc shunt + oscilloscope/DMM; tốc độ lấy mẫu đủ bắt được xung ngắn nhất (≥ 10 mẫu trong xung).
+Đo theo từng chế độ (Run 72 MHz, Run xung nhịp giảm, Sleep, Stop, Standby) và từng ngoại vi bật/tắt.
+Báo cáo dòng trung bình, dòng đỉnh, điện tích và năng lượng: E = V·∫ I(t) dt ;  I_tb = Σ (I_k·t_k) / T.
+4.5. Thời gian thực, bất định và ablation
+Đo thời gian thực thi thuật toán bằng DWT->CYCCNT hoặc lật GPIO + logic analyzer (min/trung bình/max); đo jitter lấy mẫu; báo cáo dung lượng Flash/RAM từ file .map.
+Ngân sách bất định (GUM rút gọn): liệt kê thành phần loại A và loại B; u_c = √(Σ cᵢ²·uᵢ²) ;  U = k·u_c (k = 2); so sánh U với LoA từ Bland–Altman.
+Mỗi cấu hình ablation đánh giá trên cùng tập kiểm tra; so sánh cặp bằng paired t-test hoặc Wilcoxon signed-rank, báo cáo p-value và kích thước hiệu ứng.
+Với đánh đổi năng lượng–độ chính xác, trình bày đường Pareto và chỉ ra cấu hình khuyến nghị.
+5. Phân vai nhóm và bốn cổng kiểm tra
+Cả ba sinh viên đều phải tham gia hàn dán ít nhất một bo và cùng đứng tên trong bản thảo.
+Rủi ro lớn nhất về tiến độ là thời gian gia công và vận chuyển PCB (thường 7–14 ngày); nhóm trễ G2 sẽ mất thời gian đo đạc ở cuối kỳ.
+6. Thang điểm nghiệm thu
+7. Định hướng công bố
+7.1. Ba tầng công bố
+Với P16, tài liệu gốc xếp vào nhóm Q3/Q4 — Điều khiển, giám sát máy, giáo dục kỹ thuật với các ứng viên: International Journal of Electrical Engineering & Education; Elektronika ir Elektrotechnika; Tehnički vjesnik. Thứ hạng Q, trạng thái chỉ mục và danh mục tính điểm thay đổi hằng năm — cần đối chiếu SJR/JCR, danh mục HĐGSNN và danh sách trắng PL4 của ĐHBK Hà Nội trước khi nộp.
+7.2. Khung bài báo khuyến nghị
+Giới thiệu: khoảng trống cụ thể và 2–3 đóng góp đánh số.
+Thiết kế phần cứng: sơ đồ khối, lựa chọn linh kiện có lý do, ảnh PCB, bảng ngân sách công suất.
+Phương pháp: thuật toán, hiệu chuẩn, giao thức thí nghiệm, thiết bị chuẩn, cách tách tập dữ liệu.
+Kết quả: bảng MAE/RMSE, hình Bland–Altman, profile dòng, bảng ablation có kiểm định thống kê, bảng so sánh với công bố trước.
+Thảo luận: nguồn sai số (liên hệ ngân sách bất định), hạn chế, khả năng chế tạo (từ nhật ký lỗi lắp ráp).
+Tính tái lập: link dữ liệu/phần cứng mở nếu được phép.
+8. Rủi ro liên quan và biện pháp
+Phụ lục A. Checklist review thiết kế Altium (trước G2)
+Mỗi chân VDD/VDDA có tụ 100 nF đặt sát, đường về GND ngắn qua via riêng.
+Tụ tải thạch anh đúng tính toán; thạch anh sát MCU, không có vết tín hiệu đi dưới.
+BOOT0, NRST, SWD đúng chân; header SWD dễ tiếp cận khi bo lắp trong vỏ.
+J_IMEAS cắt đúng rail chính; mạch đo dòng tích hợp nằm trên rail đó.
+Testpoint cho mọi rail và tín hiệu quan trọng, có nhãn trên silkscreen.
+Footprint kiểm tra với datasheet (chân 1, pad tản nhiệt, bước chân); in bản 1:1 đặt linh kiện thật lên thử.
+Đường dòng lớn đủ rộng (tính theo IPC-2152 hoặc công cụ tính); vòng chuyển mạch tối thiểu.
+Cực tính diode/tụ phân cực/LED/đầu nối pin rõ trên silkscreen.
+Fiducial, lỗ bắt vít, khoảng cách mép bo đủ cho stencil.
+BOM có mã nhà sản xuất, mã nhà phân phối, tồn kho đã kiểm tra, có linh kiện thay thế cho mục khó mua.
+Mô hình 3D kiểm tra va chạm với vỏ/đầu nối; xuất STEP.
+Pick & Place và bản vẽ lắp ráp khớp với Gerber.
+Phụ lục B. Checklist bring-up (trước G3)
+Kiểm tra trực quan dưới kính hiển vi: cầu thiếc, mối hàn thiếu, lệch, dựng đứng.
+Đo trở kháng giữa từng rail và GND khi chưa cấp nguồn (phát hiện chập).
+Cấp nguồn từ bộ nguồn có giới hạn dòng (ví dụ 50–100 mA ban đầu); theo dõi dòng khởi động.
+Đo điện áp từng rail và độ gợn bằng oscilloscope.
+Kết nối SWD, đọc IDCODE, nạp chương trình nhấp nháy LED.
+Kiểm tra HSE (xuất MCO ra PA8), LSE nếu có.
+Lần lượt kích hoạt từng ngoại vi: UART debug → ADC đọc điện áp đã biết → khối chính (PWM/cầu H, encoder, đo dòng).
+Đo dòng qua J_IMEAS ở Run và ở chế độ ngủ sâu nhất; so với bảng ngân sách dòng tĩnh lập ở G1.
+Ghi mọi sửa chữa (dây nhảy, thay linh kiện) vào nhật ký và cập nhật vào phiên bản PCB tiếp theo.
+Tên tiếng Anh gợi ý | Cascaded Current–Speed Control of a Brushed DC Motor with Shunt Sensing and Relay Auto-Tuning on an STM32F103
+Đối tượng / thời lượng | Nhóm 3 sinh viên (NCKH, đồ án) — 10 tuần
+Người đề xuất | TS. Nguyễn Hoàng Dũng
+Nguồn | Tài liệu "Đề xuất 20 đề tài thực hành – nghiên cứu trên STM32F103C8T6", phiên bản 1.0 (29/09/2026)
+Điểm độ khó | A=2, B=3, C=3, D=2, E=1 → 11/15
+Hạng mục | Nội dung yêu cầu
+Mục tiêu | Xây dựng driver động cơ có đo dòng đồng bộ PWM, điều khiển hai vòng và tự chỉnh tham số, đánh giá hiệu suất và độ chính xác đo.
+Phần cứng & linh kiện chính | Cầu H DRV8871 (HSOP-8 có pad tản nhiệt) hoặc MOSFET rời + driver; shunt + INA181.
+Ngõ vào encoder (timer ở chế độ encoder); nguồn 12 V → buck 5 V → LDO 3,3 V; bảo vệ quá dòng bằng phần cứng.
+Yêu cầu riêng Altium/PCB | Vòng dòng lớn ngắn; đổ đồng tản nhiệt, via nhiệt dưới pad.
+Tách GND công suất và GND tín hiệu.
+Tuân thủ toàn bộ yêu cầu chung ở Phần 3 (J_IMEAS, đo dòng tích hợp, testpoint, luật linh kiện).
+Firmware & thuật toán | PWM 20 kHz (TIM1); ADC đồng bộ giữa chu kỳ PWM để đo dòng.
+PI dòng + PID tốc độ, chống bão hòa tích phân (anti-windup); tự chỉnh bằng rơ-le (Åström–Hägglund).
+Đo đạc & đánh giá sai số | Tốc độ: encoder so với máy đo tốc độ laser (≥ 10 điểm đặt); MAE, Bland–Altman.
+Dòng trên bo so với DMM/đầu đo dòng.
+Đáp ứng bước: vọt lố, thời gian xác lập, sai số xác lập; hiệu suất điện của driver.
+Công suất, dòng, năng lượng | Tổn hao driver theo tần số PWM 5/10/20/40 kHz; nhiệt độ MOSFET.
+Kiểm định mạch đo dòng trên bo so với PPK2 (MAE, Bland–Altman).
+Chỉ tiêu nghiệm thu | Sai số xác lập tốc độ ≤ 1 %; vọt lố ≤ 10 %.
+Sai số đo dòng ≤ 2 % toàn thang.
+Ablation bắt buộc | Một vòng vs hai vòng.
+PID chỉnh tay vs tự chỉnh.
+Tần số PWM.
+Điểm mới & hướng công bố | Tự chỉnh + đánh giá hiệu suất/năng lượng trên nền tảng giá rẻ cho giảng dạy robot; phù hợp hướng tạp chí giáo dục kỹ thuật.
+Rủi ro đặc thù | Nhiễu chuyển mạch vào ADC; quá nhiệt driver.
+Thiết bị chuẩn cần có | Máy đo tốc độ laser, DMM, oscilloscope, đầu đo dòng (nếu có); PPK2 để kiểm định mạch đo dòng trên bo.
+Khối | Yêu cầu tối thiểu
+Tụ lọc nguồn | 100 nF cho mỗi chân VDD đặt sát chân; 4,7–10 µF chung; VDDA lọc bằng ferrite bead + 1 µF + 10 nF.
+Thạch anh | HSE 8 MHz với tụ tải tính theo CL của thạch anh (ghi công thức trong báo cáo); LSE 32,768 kHz nếu dùng RTC/Stop mode.
+Reset & BOOT | NRST có tụ 100 nF + nút nhấn; BOOT0 kéo xuống qua 10 kΩ, có jumper/pad chuyển chế độ.
+Nạp/gỡ lỗi | Header SWD (SWDIO, SWCLK, NRST, 3V3, GND) — ưu tiên 2×5 1,27 mm hoặc 1×5 2,54 mm; UART debug ra header.
+VBAT | Nối 3V3 qua diode/điện trở hoặc pin CR1220 nếu cần RTC giữ giờ.
+Chân MCO (PA8) | Đưa ra testpoint để kiểm tra dao động HSE khi bring-up.
+Nguồn gốc linh kiện | Mua từ nhà phân phối chính hãng (LCSC, Mouser, DigiKey...); kiểm tra thanh ghi DBGMCU_IDCODE và kích thước Flash để phát hiện chip nhái.
+Hạng mục | Quy định
+Điện trở, tụ, cuộn cảm | Tối thiểu 0603; cấm 0402 (ngoại lệ duy nhất là mạng phối hợp RF của P20, không áp dụng cho P16).
+IC | Cho phép SOT-23, SOIC, MSOP, TSSOP, HSOP; tối đa 1 IC dạng QFN/LFCSP trên bo (có pad tản nhiệt với via); cấm BGA/WLCSP.
+Module | Chỉ module hàn dán castellated hoặc module cảm biến có yêu cầu đặc thù; không dùng board breakout cắm rời trong sản phẩm cuối.
+Linh kiện xuyên lỗ | Chỉ cho đầu nối, header, pin, cuộn cảm công suất, biến áp.
+Chỉ số | Công thức | Ý nghĩa
+ME (bias) | ME = (1/n)·Σ eᵢ | Sai lệch hệ thống
+MAE | MAE = (1/n)·Σ |eᵢ| | Sai số tuyệt đối trung bình
+RMSE | RMSE = √[(1/n)·Σ eᵢ²] | Nhạy với sai số lớn
+MAPE (%) | MAPE = (100/n)·Σ |eᵢ/rᵢ| | Chỉ dùng khi rᵢ xa 0
+Sai số lớn nhất | max |eᵢ| | So với dung sai tiêu chuẩn
+R², Pearson r | Hồi quy y theo r (hệ số góc, hệ số chặn, KTC 95 %) | Chỉ bổ trợ — tương quan cao không có nghĩa là đồng thuận
+Độ lặp | SD và CV của các lần đo lặp tại cùng một mức | Độ chụm
+Vai trò | Trách nhiệm chính | Sản phẩm bàn giao
+SV1 — Phần cứng | Sơ đồ nguyên lý, thư viện linh kiện, layout Altium, hồ sơ gia công, chủ trì lắp ráp và bring-up | Project Altium, Gerber/Drill/Pick&Place/BOM, báo cáo DRC/ERC, nhật ký lỗi lắp ráp
+SV2 — Firmware | Driver ngoại vi, thuật toán điều khiển, giao thức truyền dữ liệu, script thu thập trên PC | Mã nguồn (git), tài liệu kiến trúc firmware, bảng đo thời gian thực thi
+SV3 — Đo đạc & phân tích | Thiết kế thí nghiệm, vận hành thiết bị chuẩn, phân tích MAE/Bland–Altman/công suất, viết bản thảo | Dữ liệu thô CSV, notebook Python, hình Bland–Altman, bản thảo bài báo
+Cổng | Thời điểm | Nội dung phải trình | Điều kiện qua cổng
+G1 — Duyệt nguyên lý | Cuối khoảng tuần 2 | Sơ đồ khối, sơ đồ nguyên lý, bảng ngân sách công suất dự kiến, kế hoạch đo & danh sách thiết bị chuẩn | ERC 0 lỗi; GVHD duyệt; thiết bị chuẩn đã xác định nguồn mượn
+G2 — Duyệt layout & đặt mạch | Cuối khoảng tuần 3 | Layout, 3D, checklist review (Phụ lục A), BOM có mã đặt hàng | DRC 0 lỗi theo luật nhà sản xuất; đã đặt PCB + stencil + linh kiện
+G3 — Bring-up | Khoảng tuần 6 | Bo đã lắp, các rail nguồn đúng, nạp được qua SWD, ngoại vi chính hoạt động | Checklist bring-up (Phụ lục B) đạt; ≥ 1 bo hoạt động đầy đủ
+G4 — Nghiệm thu | Tuần 10 | Kết quả đo, phân tích sai số, ablation, bản thảo | Đạt chỉ tiêu nghiệm thu hoặc giải trình định lượng được nguyên nhân
+Hạng mục | Tỷ trọng | Tiêu chí đánh giá
+Thiết kế Altium & hồ sơ gia công | 20 % | ERC/DRC sạch, thư viện 3D, luật thiết kế hợp lý, layout đáp ứng yêu cầu riêng, hồ sơ đầy đủ
+Lắp ráp & bring-up | 15 % | Số bo hoạt động, chất lượng mối hàn, nhật ký lỗi lắp ráp, checklist bring-up
+Firmware | 15 % | Kiến trúc rõ ràng, chế độ năng lượng hoạt động, số liệu thời gian thực thi, mã quản lý bằng git
+Đo đạc & phân tích | 35 % | Thiết kế thí nghiệm, MAE/Bland–Altman đúng phương pháp, đo công suất, ngân sách bất định, ablation có kiểm định thống kê
+Báo cáo & bản thảo bài báo | 15 % | Cấu trúc theo mục 7.2, hình/bảng đạt chuẩn công bố, thảo luận trung thực về hạn chế
+Tiêu chí | Tầng 1 — Hội nghị trong nước | Tầng 2 — Tạp chí trong nước | Tầng 3 — Tạp chí quốc tế Q3/Q4
+Đạt được sau | 10 tuần (kết quả G4) | 10 tuần + 1–2 tháng | 10 tuần + 3–6 tháng
+Cỡ mẫu | Theo mức tối thiểu mục 4.1 | ≥ 1,5× mức tối thiểu | Vật lý ≥ 300 cặp
+Đánh giá | MAE, Bland–Altman, công suất | Thêm ngân sách bất định, ≥ 2 ablation có kiểm định thống kê | Thêm so sánh định lượng với ≥ 2 giải pháp/thiết bị thương mại hoặc công bố trước; phân tích độ nhạy
+Tính mới | Tích hợp hệ thống, kết quả đo | Một đóng góp phương pháp rõ ràng | Đóng góp phương pháp + bằng chứng tổng quát hóa (nhiều điều kiện/nhiều bo)
+Tính tái lập | Mô tả phần cứng | Sơ đồ + thông số đầy đủ | Công bố dữ liệu/phần cứng mở (khuyến khích)
+Rủi ro | Khả năng | Tác động | Biện pháp giảm thiểu
+Nhiễu chuyển mạch vào ADC (đặc thù P16) | — | — | Đo dòng đồng bộ giữa chu kỳ PWM; layout vòng dòng ngắn, tách GND công suất/tín hiệu
+Quá nhiệt driver (đặc thù P16) | — | — | Pad tản nhiệt + via nhiệt, đổ đồng; theo dõi nhiệt độ MOSFET; bảo vệ quá dòng phần cứng
+Trễ gia công/vận chuyển PCB | Cao | Cao | Đặt mạch ngay khi qua G2; chọn sẵn nhà sản xuất dự phòng; phát triển firmware song song trên board thử nghiệm
+Chip STM32 nhái/thay thế | Trung bình | Cao | Mua nhà phân phối chính hãng; kiểm tra DBGMCU_IDCODE, kích thước Flash
+Cầu thiếc LQFP 0,5 mm, QFN hàn thiếu | Cao | Trung bình | Stencil 0,10–0,12 mm, flux tốt, kính hiển vi; luyện hàn trước; có sẵn bấc hút thiếc
+Thiếu thiết bị chuẩn | Trung bình | Cao | Xác định nguồn mượn ở G1; không có chuẩn thì không công bố sai số tuyệt đối
+Thạch anh không dao động | Trung bình | Trung bình | Tính đúng tụ tải; đường dẫn ngắn, có GND bao quanh; firmware dự phòng chạy HSI
+Quá khớp khi hiệu chuẩn | Trung bình | Cao | Tách tập kiểm tra từ đầu; kiểm định chéo
+An toàn mạch công suất | Trung bình | Cao | Bảo vệ phần cứng bắt buộc; thử với nguồn giới hạn dòng; có người giám sát khi thử

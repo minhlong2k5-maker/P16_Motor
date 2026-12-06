@@ -1,0 +1,12 @@
+DRC Rules Export File for PCB: E:\claude_altium\projects\P16_Motor\design\PCB2.PcbDoc
+RuleKind=Clearance|RuleName=Clearance_NPTH_Poly|Scope=Board|Minimum=49.21
+RuleKind=Clearance|RuleName=Clearance_Polygon|Scope=Board|Minimum=11.81
+RuleKind=Clearance|RuleName=Clearance_PTH_Track|Scope=Board|Minimum=11.81
+RuleKind=Width|RuleName=Width_SHUNT_SENSE|Scope=Board|Minimum=9.84
+RuleKind=Width|RuleName=Width_PWR_MID|Scope=Board|Minimum=9.84
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=7.87
+RuleKind=Width|RuleName=Width_PWR_HI|Scope=Board|Minimum=39.37
+RuleKind=Clearance|RuleName=Clearance_U301_FinePitch|Scope=Board|Minimum=6.00
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=10.00
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

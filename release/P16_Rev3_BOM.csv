@@ -1,0 +1,35 @@
+﻿SKU,Trạng thái,Nhóm,Mã linh kiện / Giá trị,SL,Footprint,Ký hiệu (Ref),Gợi ý Mua / Xin,Ghi chú / Nguồn
+1,Hàn,IC / Bán dẫn,STM32F103C8T6,1,LQFP-48 (7×7mm P0.5),U301,Mua,TGIC 41664
+2,Hàn,IC / Bán dẫn,XL1509-5.0E1,1,SOIC-8,U201,Mua,TGIC 6270
+3,Hàn,IC / Bán dẫn,AMS1117-3.3,1,SOT-223,U202,Xin trước / Mua,Hàng phổ thông dễ xin; TGIC XBLW 1710
+4,Hàn,IC / Bán dẫn,INA240A1DR,1,SOIC-8 (3.9×4.9mm),U402,Mua,Shopee ZYKDZ ~33020
+5,Hàn,IC / Bán dẫn,INA219AIDR,1,SOIC-8 (3.9×4.9mm),U601,Mua,"TGIC 29640 (đo dòng 3V3, I2C2 0x40)"
+6,Hàn,IC / Bán dẫn,AO3401A P-MOS,1,SOT-23,Q201,Xin lẻ / Mua,SL 1 con — thử xin lab; TGIC 2772 (đóng cắt 5V_ENC)
+7,Hàn,IC / Bán dẫn,S8050 NPN,1,SOT-23,Q202,Xin lẻ / Mua,SL 1 con — dễ xin lab; TGIC 342 (kích gate Q201)
+8,Hàn,IC / Bán dẫn,SS54 (gói SMA),2,DO214AC-SMA,"D201, D204",Xin lẻ / Mua,SL 2 con — mua đúng gói SMA (O2: chống ngược cực + Buck)
+9,Hàn,IC / Bán dẫn,LED đỏ 0805,2,LED_0805,"D203, D301",Xin lẻ / Mua,SL 2 con — rất dễ xin ở lab; TGIC 262
+10,Hàn,Thạch anh,Thạch anh 8 MHz HC-49S,1,HC-49S THT,Y301,Xin lẻ / Mua,SL 1 con — dễ xin ở lab; TGIC
+11,Hàn,Điện trở,1k 1% 0805,7,R_0805,"R209, R303, R402, R403, R405, R411, R412",Mua / Xin,O5: gộp 100R → 1k (ADC_SampleTime ≥ 13.5 cycles)
+12,Hàn,Điện trở,10k 1% 0805,10,R_0805,"R207, R301, R302, R304, R407, R408, R409, R410, R602, R603",Mua / Xin,O4 (R407=10k → hệ số VM = 11.0) + O9 (4.7k → 10k)
+13,Hàn,Điện trở,100k 1% 0805,3,R_0805,"R206, R208, R406",Xin lẻ / Mua,SL 3 con — dễ xin; R406 chia áp VM_12V cùng R407 = 10k
+14,Hàn,Điện trở,0R1 (0.1Ω) 1% 0.5W,1,R_1206,R601,Xin lẻ / Mua,SL 1 con — thử xin lab; shunt đo dòng INA219
+15,Hàn,Điện trở,25 mΩ 1% 1W,1,R_2512,R404,Đã có,Shunt đo dòng motor — đã có sẵn
+16,Hàn,Tụ điện,100nF 50V X7R 0805,19,C_0805,"C202, C205, C207, C209, C301, C302, C303, C306, C307, C308, C311, C312, C313, C314, C403, C405, C406, C409, C601",Mua / Xin,O6: gộp C306 10nF → 100nF
+17,Hàn,Tụ điện,27pF 50V C0G 0805,2,C_0805,"C309, C310",Xin lẻ / Mua,SL 2 con — thử xin lab (tụ tải thạch anh 8 MHz; có thể dùng 22pF)
+18,Hàn,Tụ điện,1nF 50V C0G 0805,3,C_0805,"C404, C407, C408",Xin lẻ / Mua,SL 3 con — thử xin lab (lọc RC INA240 & Encoder)
+19,Hàn,Tụ điện,10uF 25V X7R 0805,1,C_0805,C305,Xin lẻ / Mua,SL 1 con — dễ xin lab (O10: lọc VDDA; có thể dùng 1uF–10uF 0805)
+20,Hàn,Tụ điện,220uF 35V tụ nhôm SMD (8×10.5mm),4,tu nhom 8 (f) (8×10.5mm),"C201, C204, C206, C208",Mua,O1: dùng chung 1 mã cho cả 4 tụ nhôm 8mm
+21,Hàn,Cuộn cảm,68uH 3.2A CDRH127,1,Cuon Cam 12×12×10,L201,Mua,Cuộn cảm Buck XL1509
+22,Hàn,Lọc nhiễu,Ferrite Bead 600R@100MHz 0805,1,L_0805,FB301,Xin lẻ / Mua,SL 1 con — thử xin lab (lọc VDDA; bất đắc dĩ nối 0R vẫn chạy)
+23,Hàn,Bảo vệ,PTC MF-MSMF250/16X-2 (2.5A),1,1812 (FUSER_MF-MSMF250),F201,Mua,Cầu chì tự phục hồi 2.5A
+24,Hàn,Đầu nối,Jack DC 5.5×2.1 THT 5A (DC-005),1,DC-005-5A-2.0,J201,Xin lẻ / Mua,SL 1 con — dễ xin ở lab; nguồn 12V vào
+25,Hàn,Đầu nối,Domino KF301-2P 5.08mm,3,Con 2 KF301 5.08,"J401, J404, J405",Xin lẻ / Mua,"SL 3 con — rất dễ xin; MOTOR, DRV_VM, DRV_OUT"
+26,Hàn,Đầu nối,XH2.54 4P đực thẳng,3,XH2.54M-4,"J302, J402, J403",Xin lẻ / Mua,"SL 3 con — đồng bộ 3 cổng 4P: OLED, ENC, DRV_IN"
+27,Hàn,Đầu nối,Header đực 1×40 2.54mm (bẻ),5,PinHeader 2.54 (1×02/03/05),"J301, J406, J501, J502, J601",Xin lẻ / Mua,1 thanh bẻ (cần 14 chân: 2+2+5+3+2) — rất dễ xin
+28,Hàn,Cơ điện,Nút nhấn SMD 3×6×2.5 2 chân,5,SW_SMD_3x6_2pin,"SW301, SW302, SW303, SW304, SW305",Mua / Xin,"RST, MODE, UP, DN, RUN"
+29,Tùy chọn (Xin),Bảo vệ [Tùy chọn],TVS SMAJ18A (gói SMA),1,DO214AC-SMA,D202,Đi xin (ưu tiên),SL 1 con — bảo vệ quá áp 12V (nên xin/mua ~570đ). Không có thì ĐỂ TRỐNG (không nối tắt!)
+30,Tùy chọn (Xin),Bảo vệ [Tùy chọn],TVS SMAJ5.0A (gói SMA),1,DO214AC-SMA,D205,Đi xin (tùy chọn),"SL 1 con — bảo vệ quá áp 5V nội bộ. Xin được thì hàn, không có ĐỂ TRỐNG (không nối tắt!)"
+31,Tùy chọn (Xin),Bảo vệ [Tùy chọn],TVS SMAJ3.3A (gói SMA),1,DO214AC-SMA,D206,Đi xin (tùy chọn),"SL 1 con — bảo vệ quá áp 3.3V nội bộ. Xin được thì hàn, không có ĐỂ TRỐNG (không nối tắt!)"
+32,Tùy chọn (Xin),Tụ điện [Tùy chọn],10uF 25V X7R 1206,1,C_1206,C304,Đi xin (tùy chọn),"SL 1 con — tụ lọc phụ 3V3 (xin được 10uF 16V/25V/50V 1206 thì hàn, không có ĐỂ TRỐNG)"
+—,DNP (Nối tắt),Diode [DNP],SS34 [DNP — KHÔNG HÀN DIODE],1,DO214AC-SMA,D207,KHÔNG MUA,BỎ DIODE — BẮT BUỘC HÀN NỐI TẮT 2 PAD bằng dây đồng/thiếc (5V → 5V_LDO_IN) để đủ áp cho AMS1117
+—,PAD,Test Point [PAD],Test Point đồng Ø1.5mm [KHÔNG MUA],6,TestPoint_Pad_D1.5mm,"TP202, TP203, TP206, TP302, TP401, TP601",KHÔNG MUA,"Pad đồng có sẵn trên PCB (5V, 3V3_RAW, 5V_ENC, VDDA, AFE_IMON, 3V3)"
