@@ -1,0 +1,22 @@
+{
+ "p16": {
+  "swd": {
+   "ref": "J501",
+   "pins": [
+    "3V3",
+    "MCU_SWCLK",
+    "GND",
+    "MCU_SWDIO",
+    "MCU_NRST"
+   ]
+  },
+  "uart": {
+   "ref": "J502",
+   "pins": [
+    "GND",
+    "COMM_UART2_TX",
+    "COMM_UART2_RX"
+   ]
+  }
+ }
+}
