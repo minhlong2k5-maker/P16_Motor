@@ -35,19 +35,6 @@ Motor trong BOM: JGB37-520 12 V, encoder 11 xung ở **trục động cơ** → 
 - Vòng điều khiển luôn chạy 20 kHz; chỉ lệnh `motor` đổi được tần số PWM.
 - Không dùng số liệu đã dùng để chỉnh `gear`, `igain` làm số liệu tính sai số: đề tài bắt tách hai tập.
 
-### Phân tích (chạy ở thư mục stm32_firmware, python của máy)
-
-    python tools/phan_tich.py sosanh logs/s1.csv logs/s2.csv --don-vi rpm --nguong 2
-    python tools/phan_tich.py ablation logs/mot_vong.csv logs/hai_vong.csv
-    python tools/phan_tich.py buoc logs/mot_vong_b.csv logs/hai_vong_b.csv
-
-`sosanh`: ME, MAE, RMSE, MAPE, hồi quy, Bland–Altman kèm khoảng tin cậy và hình. `ablation`: Wilcoxon, paired t, kích thước hiệu ứng. `--nguong` phải chọn trước khi đo.
-
-### Chế độ năng lượng (P16 và pH_EC_T)
-`power` đo lần lượt run 72 MHz, run 8 MHz, sleep, stop bằng INA219 trên mạch. `power stop 60` giữ một chế độ 60 giây để đo bằng PPK2/DMM ở J_IMEAS; Standby chỉ đo được cách này. Thời gian ngủ chỉ gần đúng.
-- Số đo là dòng **cả đường nguồn**: P16 là 3V3 (gồm OLED, INA219; không gồm encoder 5V), pH_EC_T là tổng 5V (gồm hai nguồn cách ly, nên ngủ cũng không giảm nhiều).
-- INA219 chia nấc 0,1 mA: đừng dùng nó để kết luận dòng Stop/Standby cỡ µA.
-
 | Triệu chứng | Sửa |
 |---|---|
 | `motor 20` báo chiều dòng ngược | `set igain -0.5` |
@@ -61,4 +48,18 @@ Motor trong BOM: JGB37-520 12 V, encoder 11 xung ở **trục động cơ** → 
 | Tốc độ dao động | giảm `kpw` và `kiw` còn một nửa, hoặc `tune` lại |
 
 Nút: RUN chạy/dừng, UP/DOWN tăng giảm 300 rpm trục động cơ (chia cho `gear`), MODE đổi chiều khi đang dừng. Motor không bao giờ tự chạy khi bật nguồn.
+
+## Số liệu cho báo cáo: phân tích trên máy tính
+Chạy ở thư mục firmware, python của máy có numpy, matplotlib.
+
+    python tools/phan_tich.py sosanh logs/s1.csv logs/s2.csv --don-vi rpm --nguong 2
+    python tools/phan_tich.py ablation logs/mot_vong.csv logs/hai_vong.csv
+    python tools/phan_tich.py buoc logs/mot_vong_b.csv logs/hai_vong_b.csv
+
+`sosanh`: ME, MAE, RMSE, MAPE, hồi quy, Bland–Altman kèm khoảng tin cậy và hình. `ablation`: Wilcoxon, paired t, kích thước hiệu ứng. `--nguong` phải chọn trước khi đo.
+
+## Dòng theo chế độ năng lượng
+`power` đo lần lượt run 72 MHz, run 8 MHz, sleep, stop bằng INA219 trên mạch. `power stop 60` giữ một chế độ 60 giây để đo bằng PPK2/DMM ở J_IMEAS; Standby chỉ đo được cách này. Thời gian ngủ chỉ gần đúng.
+- Số đo là dòng **cả đường nguồn**: IMU là đường pin (gồm HC-05, thẻ SD, OLED; lệnh tự cho IMU ngủ), P16 là 3V3 (gồm OLED, INA219; không gồm encoder 5V), pH_EC_T là tổng 5V (gồm hai nguồn cách ly, nên ngủ cũng không giảm nhiều).
+- INA219 chia nấc 0,1 mA: đừng dùng nó để kết luận dòng Stop/Standby cỡ µA.
 
